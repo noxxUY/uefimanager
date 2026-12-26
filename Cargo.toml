@@ -2,6 +2,7 @@
 name = "uefimanager"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 description = "Manage UEFI boot entries on Windows"
 repository = "https://github.com/noxxUY/uefimanager"
 publish = false

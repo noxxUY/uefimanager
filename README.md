@@ -81,3 +81,7 @@ The original design prototype is in `design/`. Open `design/index.html` in a bro
 ## Safety
 
 uefimanager writes to firmware variables and to EFI partitions. A wrong change can leave a computer unable to start until it is repaired, and some firmware ignores or rejects changes. Keep a Windows recovery USB drive at hand before you change anything, and have your BitLocker recovery key ready if the drive is encrypted.
+
+## License
+
+[MIT](LICENSE)
