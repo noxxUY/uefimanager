@@ -1,0 +1,212 @@
+{
+ "version": 1,
+ "pages": [
+  {
+   "id": "design",
+   "title": "Design and prototype",
+   "flow": "row",
+   "sections": [
+    {
+     "frames": [
+      {
+       "title": "Design",
+       "file": "index.html",
+       "width": 1140,
+       "height": 2800
+      },
+      {
+       "title": "Prototype",
+       "file": "app.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "screens",
+   "title": "Screens",
+   "flow": "column",
+   "sections": [
+    {
+     "title": "Boot order",
+     "frames": [
+      {
+       "title": "Boot order, light",
+       "file": "boot-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Boot order, dark",
+       "file": "boot-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "Unsaved changes",
+     "frames": [
+      {
+       "title": "Unsaved changes, light",
+       "file": "unsaved-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Unsaved changes, dark",
+       "file": "unsaved-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "New entry",
+     "frames": [
+      {
+       "title": "New entry, light",
+       "file": "new-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "New entry, dark",
+       "file": "new-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "Choose a boot file",
+     "frames": [
+      {
+       "title": "Choose a boot file, light",
+       "file": "choose-file-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Choose a boot file, dark",
+       "file": "choose-file-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "Copy to EFI partition",
+     "frames": [
+      {
+       "title": "Copy to EFI partition, light",
+       "file": "copy-file-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Copy to EFI partition, dark",
+       "file": "copy-file-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "EFI partition",
+     "frames": [
+      {
+       "title": "EFI partition, light",
+       "file": "partition-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "EFI partition, dark",
+       "file": "partition-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "Backups",
+     "frames": [
+      {
+       "title": "Backups, light",
+       "file": "backups-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Backups, dark",
+       "file": "backups-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "title": "States",
+   "flow": "column",
+   "sections": [
+    {
+     "title": "Administrator access needed",
+     "frames": [
+      {
+       "title": "Administrator access needed, light",
+       "file": "no-admin-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Administrator access needed, dark",
+       "file": "no-admin-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "Computer in BIOS mode",
+     "frames": [
+      {
+       "title": "Computer in BIOS mode, light",
+       "file": "bios-mode-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Computer in BIOS mode, dark",
+       "file": "bios-mode-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    },
+    {
+     "title": "Change rejected by the firmware",
+     "frames": [
+      {
+       "title": "Change rejected by the firmware, light",
+       "file": "rejected-light.html",
+       "width": 1080,
+       "height": 680
+      },
+      {
+       "title": "Change rejected by the firmware, dark",
+       "file": "rejected-dark.html",
+       "width": 1080,
+       "height": 680
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
