@@ -4,7 +4,7 @@
 
 A native Windows app to manage UEFI boot entries without typing console commands.
 
-> **In development.** There is no release yet. The images on this page show the design prototype with sample data, not the finished app.
+> **In development.** There is no release yet, and saving changes to real firmware has not been tested. The images on this page show the app with its built-in sample data.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/boot-dark.png">
@@ -14,8 +14,6 @@ A native Windows app to manage UEFI boot entries without typing console commands
 It is written in Rust with [GPUI](https://www.gpui.rs/), the UI framework behind the Zed editor. The light or dark theme follows your Windows setting.
 
 ## What it does
-
-This is the planned feature set for the first release.
 
 **Boot entries**
 
@@ -50,7 +48,7 @@ Copy it to an EFI partition. The full destination path is shown before anything 
 
 Browse an EFI partition:
 
-<img src="docs/images/efi-partition.png" width="1080" alt="EFI partition screen, showing the Microsoft and BOOT folders">
+<img src="docs/images/efi-partition.png" width="1080" alt="EFI partition screen, showing the Boot and Microsoft folders">
 
 Restore a backup:
 
@@ -63,7 +61,7 @@ Restore a backup:
 
 ## Building
 
-The Rust source is not in this repository yet. Once it is, you will need:
+You need:
 
 - Stable [Rust](https://rustup.rs/) with the MSVC toolchain
 - Visual Studio Build Tools with the "Desktop development with C++" workload, including a Windows SDK
@@ -72,7 +70,13 @@ The Rust source is not in this repository yet. Once it is, you will need:
 cargo build --release
 ```
 
-The prototype needs no build. Download the repository and open `design/index.html` in a browser. It uses sample data and does not touch your firmware.
+The app is then at `target\release\uefimanager.exe`. To look around without administrator rights, start it with sample data. This does not touch your firmware or your disks:
+
+```
+target\release\uefimanager.exe --demo
+```
+
+The original design prototype is in `design/`. Open `design/index.html` in a browser to see it.
 
 ## Safety
 
