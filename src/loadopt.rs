@@ -210,6 +210,47 @@ mod tests {
         assert_eq!(back.args().as_deref(), Some("root=/dev/sda2 quiet"));
     }
 
+    /// Same layout as entries written by Windows and by real firmware, with made-up identifiers.
+    #[test]
+    fn real_layouts_survive() {
+        let raw = |name: &str, path: &[u8], data: &[u8]| {
+            let mut out = vec![1, 0, 0, 0];
+            out.extend((path.len() as u16).to_le_bytes());
+            out.extend(wide_bytes(name));
+            out.extend(path);
+            out.extend(data);
+            out
+        };
+        let mut data = b"WINDOWS\0\x01\0\0\0\x88\0\0\0\x78\0\0\0".to_vec();
+        data.extend(wide_bytes("BCDOBJECT={9dea862c-5cdd-4e70-acc1-f32b344d4795}"));
+        data.extend([0, 0, 1, 0, 0, 0, 16, 0, 0, 0, 4, 0, 0, 0, 0x7F, 0xFF, 4, 0]);
+        assert_eq!(data.len(), 136);
+        let windows = raw(
+            "Windows Boot Manager",
+            &disk_file_path(&hd(), "\\EFI\\Microsoft\\Boot\\bootmgfw.efi"),
+            &data,
+        );
+        assert_eq!(windows.len(), 300);
+
+        // A USB drive found by the firmware: no file, and a second path after the first end.
+        let mut usb = vec![2, 1, 12, 0, 0xD0, 0x41, 3, 10, 0, 0, 0, 0, 1, 1, 6, 0, 1, 2];
+        usb.extend([3, 5, 6, 0, 6, 0]);
+        let disk = disk_file_path(&hd(), "");
+        usb.extend(&disk[..42]);
+        usb.extend([0x7F, 0xFF, 4, 0, 1, 4, 24, 0]);
+        usb.extend([9; 20]);
+        usb.extend([0x7F, 0xFF, 4, 0]);
+        let usb = raw("UEFI: USB, Partition 1", &usb, &[0, 0, 0x42, 0x4F]);
+
+        for (bytes, file) in [(windows, "\\EFI\\Microsoft\\Boot\\bootmgfw.efi"), (usb, "")] {
+            let option = LoadOption::parse(&bytes).unwrap();
+            assert_eq!(option.encode().unwrap(), bytes);
+            assert_eq!(option.device(), Device::Disk(hd()));
+            assert_eq!(option.file(), file);
+            assert_eq!(option.args(), None);
+        }
+    }
+
     #[test]
     fn binary_data_is_not_text() {
         let mut option = LoadOption {

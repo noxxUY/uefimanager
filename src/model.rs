@@ -91,6 +91,24 @@ fn var(id: u16) -> String {
     format!("Boot{id:04X}")
 }
 
+/// Asks the firmware to open its own settings on the next start.
+pub fn open_firmware_settings(sys: &dyn System) -> Result<()> {
+    const BOOT_TO_SETTINGS: u64 = 1;
+    let flags = |name| -> Result<u64> {
+        let mut bytes = [0; 8];
+        for (to, from) in bytes.iter_mut().zip(sys.get(name)?.unwrap_or_default()) {
+            *to = from;
+        }
+        Ok(u64::from_le_bytes(bytes))
+    };
+    if flags("OsIndicationsSupported")? & BOOT_TO_SETTINGS == 0 {
+        bail!("This motherboard cannot open its settings from Windows. Restart and press its setup key.");
+    }
+    let wanted = flags("OsIndications")? | BOOT_TO_SETTINGS;
+    sys.set("OsIndications", &wanted.to_le_bytes())
+        .context("Could not ask for the firmware settings")
+}
+
 impl State {
     pub fn get(&self, id: u16) -> Option<&Entry> {
         self.entries.iter().find(|e| e.id == id)
@@ -279,6 +297,18 @@ mod tests {
         assert_eq!(State::load(&sys).unwrap(), new);
         // `old` is stale now, so writing from it must fail.
         assert!(old.write(&new, &sys).is_err());
+    }
+
+    #[test]
+    fn firmware_settings_keep_other_flags() {
+        let sys = Demo::new("test-settings").unwrap();
+        open_firmware_settings(&sys).unwrap();
+        assert_eq!(sys.get("OsIndications").unwrap().unwrap(), [1, 0, 0, 0, 0, 0, 0, 0]);
+        sys.set("OsIndications", &[4, 0, 0, 0, 0, 0, 0, 0]).unwrap();
+        open_firmware_settings(&sys).unwrap();
+        assert_eq!(sys.get("OsIndications").unwrap().unwrap()[0], 5);
+        sys.set("OsIndicationsSupported", &[]).unwrap();
+        assert!(open_firmware_settings(&sys).is_err());
     }
 
     #[test]

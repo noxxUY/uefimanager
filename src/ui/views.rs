@@ -518,7 +518,8 @@ impl Main {
         let id = e.id;
         let at = self.edit.entries.iter().position(|x| x.id == id).unwrap_or(0);
         let last = at + 1 == self.edit.entries.len();
-        let (good, once) = (self.is_good(id), self.edit.next == Some(id));
+        // Firmware may refuse to start a disabled entry, even just once.
+        let (good, once) = (self.is_good(id) && e.enabled(), self.edit.next == Some(id));
         let problem = match self.health.get(&id) {
             Some(Health::FileMissing) => {
                 Some("The boot file does not exist. This entry is probably left over from a removed system.")
@@ -531,7 +532,7 @@ impl Main {
         } else if e.enabled() {
             "Enabled"
         } else {
-            "Disabled"
+            "Disabled. Enable it to start from it."
         };
         let file = e.option.file();
         let file = match e.partition(&self.parts) {
@@ -554,7 +555,7 @@ impl Main {
                     .gap(px(8.))
                     .my(px(16.))
                     .child(self.button("go", "Restart into this entry", Kind::Main, good, cx, restart))
-                    .child(self.button("once", label, kind, good, cx, move |this, _, _| {
+                    .child(self.button("once", label, kind, good || once, cx, move |this, _, _| {
                         this.edit.next = if once { None } else { Some(id) };
                     }))
                     .child(

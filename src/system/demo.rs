@@ -94,6 +94,7 @@ impl Demo {
         }
         vars.insert("BootOrder".into(), vec![3, 0, 0, 0, 5, 0, 1, 0, 2, 0]);
         vars.insert("BootCurrent".into(), vec![0, 0]);
+        vars.insert("OsIndicationsSupported".into(), vec![1, 0, 0, 0, 0, 0, 0, 0]);
         Ok(Self {
             root,
             vars: Mutex::new(vars),
@@ -181,7 +182,7 @@ impl System for Demo {
         Ok(())
     }
 
-    fn restart(&self, _: bool) -> Result<()> {
+    fn restart(&self) -> Result<()> {
         Ok(())
     }
 

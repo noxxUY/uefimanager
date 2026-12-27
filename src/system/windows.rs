@@ -546,13 +546,8 @@ impl System for Windows {
         run(system_tool("bcdedit.exe").arg("/export").arg(to))
     }
 
-    fn restart(&self, firmware_settings: bool) -> Result<()> {
-        let mut command = system_tool("shutdown.exe");
-        command.args(["/r", "/t", "0"]);
-        if firmware_settings {
-            command.arg("/fw");
-        }
-        run(&mut command)
+    fn restart(&self) -> Result<()> {
+        run(system_tool("shutdown.exe").args(["/r", "/t", "0"]))
     }
 
     fn relaunch_as_admin(&self) -> Result<()> {

@@ -9,7 +9,7 @@ mod widgets;
 use crate::backup::{self, Backup};
 use crate::files::{self, Item};
 use crate::loadopt::{ACTIVE, Device, HardDrive, LoadOption};
-use crate::model::{Entry, Health, State};
+use crate::model::{Entry, Health, State, open_firmware_settings};
 use crate::system::{Access, Partition, Place, System};
 use anyhow::{Context as _, Result, anyhow, bail};
 use dialogs::{Dialog, EditForm, PickForm, PlaceForm, Source};
@@ -291,6 +291,9 @@ impl Main {
     fn toggle(&mut self, id: u16) {
         if let Some(e) = self.edit.get_mut(id) {
             e.set_enabled(!e.enabled());
+            if !e.enabled() && self.edit.next == Some(id) {
+                self.edit.next = None;
+            }
         }
     }
 
@@ -366,8 +369,10 @@ impl Main {
         }
         let then = move |this: &mut Self, _: &mut Window, cx: &mut Context<Self>| {
             if this.sys.is_demo() {
-                this.say("Sample data: nothing was restarted.", cx);
-            } else if let Err(e) = this.sys.restart(firmware) {
+                return this.say("Sample data: nothing was restarted.", cx);
+            }
+            let settings = if firmware { open_firmware_settings(&*this.sys) } else { Ok(()) };
+            if let Err(e) = settings.and_then(|()| this.sys.restart()) {
                 this.fail("Could not restart", &e);
             }
         };

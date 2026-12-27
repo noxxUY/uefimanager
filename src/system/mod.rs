@@ -68,7 +68,7 @@ pub trait System: Send + Sync {
     fn repair_windows(&self, partition: &Partition) -> Result<()>;
     /// Saves a copy of a boot database that Windows keeps open.
     fn export_bcd(&self, to: &std::path::Path) -> Result<()>;
-    fn restart(&self, firmware_settings: bool) -> Result<()>;
+    fn restart(&self) -> Result<()>;
     fn relaunch_as_admin(&self) -> Result<()>;
     fn is_demo(&self) -> bool {
         false
