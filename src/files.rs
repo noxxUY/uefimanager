@@ -3,7 +3,9 @@
 use anyhow::{Context as _, Result, bail};
 use std::fs::{self, File};
 use std::io::{ErrorKind, Read, Seek, SeekFrom, Write};
+use std::os::windows::io::AsRawHandle;
 use std::path::{Path, PathBuf};
+use windows_sys::Win32::Storage::FileSystem::{BY_HANDLE_FILE_INFORMATION, GetFileInformationByHandle};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Item {
@@ -115,6 +117,17 @@ pub fn inspect(path: &Path) -> Result<EfiFile> {
     })
 }
 
+/// What tells one file from another. Paths cannot: Windows does not resolve them
+/// on a partition without a drive letter.
+fn identity(path: &Path) -> Result<(u32, u32, u32)> {
+    let file = File::open(path)?;
+    let mut info = BY_HANDLE_FILE_INFORMATION::default();
+    if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut info) } == 0 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    Ok((info.dwVolumeSerialNumber, info.nFileIndexHigh, info.nFileIndexLow))
+}
+
 fn same(a: &Path, b: &Path) -> Result<bool> {
     let (mut a, mut b) = (File::open(a)?, File::open(b)?);
     if a.metadata()?.len() != b.metadata()?.len() {
@@ -146,7 +159,7 @@ pub fn place(from: &Path, to: &Path, replace: bool, remove: bool) -> Result<()> 
         if !replace {
             bail!("That file already exists.");
         }
-        if fs::canonicalize(from).ok() == fs::canonicalize(to).ok() {
+        if identity(from)? == identity(to)? {
             bail!("That is the same file.");
         }
     }
@@ -232,6 +245,8 @@ mod tests {
         assert!(place(&a, &b, false, false).is_err());
         assert_eq!(fs::read(&b).unwrap(), b"one");
         assert!(place(&b, &b, true, true).is_err());
+        // Another spelling of the same path is still the same file.
+        assert!(place(&dir.join("efi/CUSTOM/B.EFI"), &b, true, true).is_err());
         place(&a, &b, true, true).unwrap();
         assert_eq!(fs::read(&b).unwrap(), b"two");
         assert!(!a.exists());
