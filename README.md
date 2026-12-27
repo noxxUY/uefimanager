@@ -9,6 +9,10 @@ A native Windows app to manage UEFI boot entries without typing console commands
   <img src="docs/images/boot-light.png" width="1080" alt="Boot order screen: a numbered list of boot entries with a switch for each one, and the actions for the selected entry on the right">
 </picture>
 
+## Download
+
+Get the installer from [Releases](https://github.com/noxxUY/uefimanager/releases). The current version is a test release.
+
 ## Features
 
 - Reorder, enable, disable, create, edit and delete boot entries.
@@ -40,6 +44,8 @@ To try the app with sample data, without touching your computer:
 ```
 target\release\uefimanager.exe --demo
 ```
+
+To build the installer, also install Inno Setup 6 and run `installer\build.ps1`.
 
 ## License
 
